@@ -27,7 +27,7 @@
     <nav class="navbar navbar-expand-lg navbar-editorial sticky-top">
       <div class="container">
         <!-- Brand Mark -->
-        <a class="brand-mark" href="{% url 'home:home' %}">
+        <a class="brand-mark" href="{% if is_authenticated %}{% url 'home:home' %}{% else %}{% url 'login:login' %}{% endif %}">
           <div class="brand-badge-icon">
             <i class="bi bi-geo-alt-fill"></i>
           </div>
@@ -42,12 +42,12 @@
         <div class="collapse navbar-collapse" id="navbarContent">
           <!-- Primary Navigation Links -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+            {% if is_authenticated %}
             <li class="nav-item">
               <a class="nav-link nav-link-editorial {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home:home' %}">
                 <i class="bi bi-compass me-1"></i> Explore Spots
               </a>
             </li>
-            {% if is_authenticated %}
             <li class="nav-item">
               <a class="nav-link nav-link-editorial {% if request.resolver_match.url_name == 'saved_spots' %}active{% endif %}" href="{% url 'home:saved_spots' %}">
                 <i class="bi bi-bookmark-heart me-1"></i> Saved Spots

@@ -15,6 +15,7 @@ from apps.home.services import (
 )
 
 
+@login_required
 def home_view(request):
     current_user = get_logged_in_user(request)
 
@@ -141,6 +142,7 @@ def home_view(request):
     return render(request, "home/home.html", context)
 
 
+@login_required
 def spot_detail_view(request, spot_id):
     spot = get_object_or_404(StudySpot.objects.select_related('amenities'), id=spot_id)
     current_user = get_logged_in_user(request)

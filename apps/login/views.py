@@ -2,10 +2,10 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.hashers import check_password
 from django.contrib import messages
 from apps.home.models import User
-from .auth_helper import login_user, logout_user
+from .auth_helper import login_user, logout_user, get_logged_in_user
 
 def login_view(request):
-    if request.session.get('user_id'):
+    if get_logged_in_user(request):
         return redirect('home:home')
 
     next_url = request.GET.get('next', '')

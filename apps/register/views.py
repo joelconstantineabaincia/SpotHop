@@ -2,10 +2,10 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.hashers import make_password
 from django.contrib import messages
 from apps.home.models import User
-from apps.login.auth_helper import login_user
+from apps.login.auth_helper import login_user, get_logged_in_user
 
 def register_view(request):
-    if request.session.get('user_id'):
+    if get_logged_in_user(request):
         return redirect('home:home')
 
     if request.method == "POST":
